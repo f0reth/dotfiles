@@ -6,7 +6,7 @@
 #   プロジェクトの rust-toolchain.toml より優先されてしまうため
 # ---------------------------------------------------------------
 bun = "latest"
-node = "lts"
+node = "latest"
 uv = "latest"
 
 # ---------------------------------------------------------------
@@ -25,7 +25,7 @@ lazygit = { version = "latest", os = ["linux", "macos"] }
 neovim = { version = "stable", os = ["linux", "macos"] }
 ninja = { version = "latest", os = ["linux", "macos"] }
 poppler = { version = "latest", os = ["linux", "macos"] }
-resvg = { version = "latest", os = ["linux", "macos"] }  # yazi の SVG プレビュー
+resvg = { version = "latest", os = ["linux", "macos"] }       # yazi の SVG プレビュー
 ripgrep = { version = "latest", os = ["linux", "macos"] }
 starship = { version = "latest", os = ["linux", "macos"] }
 tree-sitter = { version = "latest", os = ["linux", "macos"] }
