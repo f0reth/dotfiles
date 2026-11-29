@@ -1,7 +1,7 @@
 [tools]
 # ---------------------------------------------------------------
-# 言語ランタイム: 全OSでmiseが管理
-# Rust だけは rustup で管理する (install.sh / Windows/installer.ps1 でインストール)
+# 言語ランタイム: 全OSでmiseが管理 (CachyOSのbunとuvはpacmanが管理。pacman.tomlを参照)
+# Rust だけは rustup で管理する (各シェルの install.sh / Windows/installer.ps1 でインストール)
 #   mise で rust を指定すると RUSTUP_TOOLCHAIN が設定され、
 #   プロジェクトの rust-toolchain.toml より優先されてしまうため
 # ---------------------------------------------------------------
@@ -25,7 +25,7 @@ lazygit = { version = "latest", os = ["linux", "macos"] }
 neovim = { version = "stable", os = ["linux", "macos"] }
 ninja = { version = "latest", os = ["linux", "macos"] }
 poppler = { version = "latest", os = ["linux", "macos"] }
-resvg = { version = "latest", os = ["linux", "macos"] }  # yazi の SVG プレビュー
+resvg = { version = "latest", os = ["linux", "macos"] }       # yazi の SVG プレビュー
 ripgrep = { version = "latest", os = ["linux", "macos"] }
 starship = { version = "latest", os = ["linux", "macos"] }
 tree-sitter = { version = "latest", os = ["linux", "macos"] }

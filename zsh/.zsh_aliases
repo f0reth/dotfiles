@@ -1,3 +1,6 @@
+# zsh / bash / fish で共通のエイリアス
+# fish でも読み込むため、alias 名前='値' の形式だけを書く (if や [[ ]]、関数などは各シェルの設定に書く)
+
 # eza
 alias ls='eza --icons=auto'
 alias ll='eza -l --icons=auto'

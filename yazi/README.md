@@ -14,22 +14,26 @@ yazi/
 └── flavors/       # テーマ本体 (ya pkg がインストール。git 管理外)
 ```
 
-`install.sh` で `~/.config/yazi` がこのディレクトリへのシンボリックリンクになります。
+各シェルの `install.sh` (`zsh/`・`bash/`・`fish/`) で `~/.config/yazi` がこのディレクトリへのシンボリックリンクになります。
 Windows では `Windows/installer.ps1` で `%APPDATA%\yazi\config` がこのディレクトリへのジャンクションになります。
 
 ## インストール
 
-リポジトリ直下の `install.sh` を実行すると、Yazi 本体 (`mise install`)・設定のリンク・プラグイン (`ya pkg install`) までまとめて行います。
+使うシェルの `install.sh` を実行すると、Yazi 本体 (`mise install`、CachyOS では pacman)・設定のリンク・プラグイン (`ya pkg install`) までまとめて行います。
 
 ```bash
-./install.sh
+# リポジトリ直下で、使うシェルのものを実行
+./zsh/install.sh    # Ubuntu / WSL (zsh)
+./bash/install.sh   # Ubuntu / WSL (bash)
+./fish/install.sh   # CachyOS (fish)
 
 # 個別に行う場合
-mise install     # Yazi 本体 (mise/config.toml に記載済み)
+mise install     # Yazi 本体 (mise/config.toml に記載済み。CachyOS では sudo pacman -S yazi)
 ya pkg install   # package.toml に記載されたプラグインをインストール
 ```
 
 プレビューや一部の機能は外部コマンドを使います。いずれも `mise/config.toml` に記載しているため、`mise install` でまとめてインストールされます。
+CachyOS では pacman で入れます (`fish/install.sh` を参照。`rg` と `fzf` は標準で入っています。7zip のコマンド名は `7z` ですが、Yazi は `7zz` と `7z` の両方に対応しています)。
 
 | コマンド | 用途 |
 |---|---|
