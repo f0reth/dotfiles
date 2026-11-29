@@ -81,7 +81,7 @@ mise で `rust` を指定すると環境変数 `RUSTUP_TOOLCHAIN` が設定さ�
   `~\.cargo\bin` はインストーラーがユーザー環境変数 PATH に追加します。
 - MSVC Build Tools が見つからない場合、Rust のインストールは省略されます
   (`rustup-init -y` が Visual Studio Community のインストールを始めてしまうため)。
-- WSL 側の Rust は `install.sh` で別にインストールします。
+- WSL 側の Rust は `zsh/install.sh` または `bash/install.sh` で別にインストールします。
 
 ```powershell
 # 更新 (ツールチェーンと rustup 本体)
@@ -123,7 +123,7 @@ MSVC を標準のコンパイラーにし、エディタ支援には LLVM (clang
     clang / clangd はこれを読むため、MSVC のプロジェクトの解析に MinGW のヘッダー (同梱の Boost など) が混ざる
   - `mingw-winlibs`: cmake / ninja が同梱されていて、PATH の先頭に入るため Scoop の cmake / ninja より優先される
 - g++ で `std::print` / `std::println` を使うときは `-lstdc++exp` を付けてリンクします (libstdc++ の Windows 版の仕様)。
-- WSL 側は `install.sh` で gcc / clang / clangd / gdb (apt)、CMake / Ninja (mise)、vcpkg (git clone) を入れます。
+- WSL 側は `zsh/install.sh` または `bash/install.sh` で gcc / clang / clangd / gdb (apt)、CMake / Ninja (mise)、vcpkg (git clone) を入れます。
 
 ```powershell
 # vcpkg を使うプロジェクトの例 (vcpkg.json に依存ライブラリを書く manifest モード)

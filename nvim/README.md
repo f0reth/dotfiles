@@ -21,19 +21,22 @@ nvim/
         └── colorscheme.lua
 ```
 
-`install.sh` で `~/.config/nvim` がこのディレクトリへのシンボリックリンクになります。
+各シェルの `install.sh` (`zsh/`・`bash/`・`fish/`) で `~/.config/nvim` がこのディレクトリへのシンボリックリンクになります。
 
 ## インストール
 
 ```bash
-# Neovim と依存ツールのインストール・設定のリンク (リポジトリ直下で実行)
-./install.sh
+# Neovim と依存ツールのインストール・設定のリンク (リポジトリ直下で、使うシェルのものを実行)
+./zsh/install.sh    # Ubuntu / WSL (zsh)
+./bash/install.sh   # Ubuntu / WSL (bash)
+./fish/install.sh   # CachyOS (fish)
 
 # 初回起動でプラグイン・Treesitter パーサー・LSP サーバーなどが自動でインストールされる
 nvim
 ```
 
 LazyVim は以下の外部コマンドを使います。いずれも `mise/config.toml` に記載しているため、`mise install` でまとめてインストールされます。
+CachyOS では `node` だけを mise で、それ以外を pacman で入れます (`fish/install.sh` を参照。`rg` と `fzf` は標準で入っています)。
 
 | コマンド | 用途 |
 |---|---|
@@ -44,13 +47,13 @@ LazyVim は以下の外部コマンドを使います。いずれも `mise/confi
 | `lazygit` | Git の操作 (`<leader>gg`) |
 | `node` | 一部の LSP サーバー (Mason がインストール) の実行 |
 
-C コンパイラ (`gcc`) と `curl` も必要です (`install.sh` で導入済み)。
+C コンパイラ (`gcc`) と `curl` も必要です (Ubuntu では各シェルの `install.sh` で導入済み。CachyOS では `gcc` は `fish/install.sh` で導入済みで、`curl` は標準で入っています)。
 インストール状況は `:checkhealth lazyvim` で確認できます。
 
 ### クリップボード (WSL)
 
-`.zshenv` で Windows 側の PATH を除外しているため、Windows のクリップボードとの連携には `~/.local/bin/win32yank.exe` を使います。
-`install.sh` が WSL 上でのみ配置し、Neovim が自動で検出します。
+`.zshenv` / `.bashrc` で Windows 側の PATH を除外しているため、Windows のクリップボードとの連携には `~/.local/bin/win32yank.exe` を使います。
+`zsh/install.sh` と `bash/install.sh` が WSL 上でのみ配置し、Neovim が自動で検出します。
 
 ## 有効にしている Extras
 

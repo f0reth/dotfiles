@@ -1,0 +1,34 @@
+# pacman でツールを管理する環境 (CachyOS) 用の追加設定 (fish/install.sh が ~/.config/mise/conf.d/pacman.toml にリンクする)
+# ツールを基本的に pacman で管理するため、config.toml のうち mise でインストールしないものを指定する
+# (指定していない node と npm のツールは mise が管理する)
+# 注意: プロジェクトの mise.toml で指定した場合も、ここにあるツールは mise では使われない
+[settings]
+disable_tools = [
+    # CachyOS に標準で入っているもの
+    "bat",      # cachyos-fish-config の依存パッケージ
+    "eza",      # 同上
+    "fzf",      # 同上
+    "ripgrep",  # インストーラーの標準パッケージ
+
+    # pacman でインストールするもの (fish/install.sh の install_pacman_packages)
+    "7zip",
+    "bun",
+    "cmake",
+    "fd",
+    "ffmpeg",
+    "imagemagick",
+    "jq",
+    "lazygit",
+    "neovim",
+    "ninja",
+    "poppler",
+    "resvg",
+    "tree-sitter",  # pacman では tree-sitter-cli
+    "uv",
+    "yazi",
+    "zoxide",
+
+    # CachyOS では使わないもの
+    "sheldon",   # zsh 専用
+    "starship",  # プロンプトは標準の Pure (fish-pure-prompt) を使う
+]
