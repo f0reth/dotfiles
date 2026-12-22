@@ -50,9 +50,6 @@
           "PackageIdentifier": "OpenAI.ChatGPT"
         },
         {
-          "PackageIdentifier": "Oracle.VirtualBox"
-        },
-        {
           "PackageIdentifier": "qBittorrent.qBittorrent"
         },
         {
