@@ -167,6 +167,9 @@ print_summary() {
     if [ -x "$RUST_BIN/rustc" ]; then
         echo "rust: $("$RUST_BIN/rustc" --version)"
     fi
+    if [ -x "$HOME/.moon/bin/moon" ]; then
+        echo "moonbit: $("$HOME/.moon/bin/moon" version)"
+    fi
     echo "g++: $(g++ --version 2>/dev/null | head -n 1 || echo '未インストール')"
     echo "clang++: $(clang++ --version 2>/dev/null | head -n 1 || echo '未インストール')"
     if command -v docker >/dev/null 2>&1; then

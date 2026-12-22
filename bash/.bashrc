@@ -20,6 +20,7 @@ __path_add() {
 __path_add "$HOME/.local/share/mise/shims"
 __path_add "$HOME/.local/bin"
 __path_add "$HOME/.cargo/bin"  # rustup (cargo / rustc など)
+__path_add "$HOME/.moon/bin"   # MoonBit (moon など)
 __path_add "$HOME/.local/share/vcpkg"
 __path_add "$HOME/.bun/bin"
 IFS=: read -ra __path_old <<< "$PATH"

@@ -5,7 +5,7 @@
 # 1. apt でパッケージ (bash-completion・ビルドツールなど) をインストール
 # 2. bash・Starship の設定をシンボリックリンクで適用 (既存のものは <パス>.bak_日時 に退避)
 # 3. zsh と共通の部分をセットアップ (lib/ubuntu.sh の setup_ubuntu_tools)
-#    mise とツール、mise / Yazi / Neovim の設定、Yazi のプラグイン、Rust、vcpkg、win32yank (WSL のみ)、Docker
+#    mise とツール、mise / Yazi / Neovim の設定、Yazi のプラグイン、Rust、MoonBit、vcpkg、win32yank (WSL のみ)、Docker
 # 4. ble.sh をインストール
 #
 # デフォルトシェルは変更しない

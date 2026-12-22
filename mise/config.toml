@@ -4,7 +4,7 @@
 # Rust だけは rustup で管理する (各シェルの install.sh / Windows/installer.ps1 でインストール)
 #   mise で rust を指定すると RUSTUP_TOOLCHAIN が設定され、
 #   プロジェクトの rust-toolchain.toml より優先されてしまうため
-# MoonBit も mise では管理しない (Windows は installer.ps1 が公式インストーラーで入れる)
+# MoonBit も mise では管理しない (Ubuntu は lib/ubuntu.sh、Windows は installer.ps1 が公式インストーラーで入れる)
 #   mise の moon は MoonBit ではなく別のツール (moonrepo) なので注意
 # ---------------------------------------------------------------
 bun = "latest"

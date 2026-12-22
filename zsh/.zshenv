@@ -17,6 +17,7 @@ path=(
     $HOME/.local/share/mise/shims(N-/)
     $HOME/.local/bin(N-/)
     $HOME/.cargo/bin(N-/)  # rustup (cargo / rustc など)
+    $HOME/.moon/bin(N-/)   # MoonBit (moon など)
     $HOME/.local/share/vcpkg(N-/)
     $HOME/.bun/bin(N-/)
     ${path:#/mnt/c/*}

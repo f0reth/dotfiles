@@ -6,7 +6,7 @@
 # 2. デフォルトシェルを zsh に変更
 # 3. zsh・Sheldon・Starship の設定をシンボリックリンクで適用 (既存のものは <パス>.bak_日時 に退避)
 # 4. bash と共通の部分をセットアップ (lib/ubuntu.sh の setup_ubuntu_tools)
-#    mise とツール、mise / Yazi / Neovim の設定、Yazi のプラグイン、Rust、vcpkg、win32yank (WSL のみ)、Docker
+#    mise とツール、mise / Yazi / Neovim の設定、Yazi のプラグイン、Rust、MoonBit、vcpkg、win32yank (WSL のみ)、Docker
 #
 # 何度実行しても同じ結果になるようにしている (リンク済み・インストール済みのものは省略)
 # bash も使う場合は bash/install.sh も実行する

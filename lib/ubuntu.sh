@@ -7,6 +7,8 @@
 # mise と rustup は公式のインストーラーで入れる
 MISE="$HOME/.local/bin/mise"
 RUST_BIN="$HOME/.cargo/bin"
+# MoonBit のインストール先 (公式インストーラーの既定)
+MOON_BIN="$HOME/.moon/bin"
 
 require_ubuntu() {
     if ! command -v apt-get >/dev/null 2>&1; then
@@ -100,6 +102,24 @@ install_rust() {
 }
 
 # ------------------------------
+# MoonBit
+# ------------------------------
+# mise では管理せず、公式インストーラーで ~/.moon に入れる (mise の moon は MoonBit ではなく別のツール moonrepo)
+# PATH は .zshenv / .bashrc で設定する。公式インストーラーは moon が PATH に無いと .zshrc / .bashrc に追記するため、
+# 先に PATH を通して実行する
+# native ビルドの C コンパイラーには build-essential の gcc が使われる
+# インストール後の更新は moon upgrade を実行する
+install_moonbit() {
+    if [ -x "$MOON_BIN/moon" ]; then
+        log_success "MoonBit はインストール済みです (更新は moon upgrade)"
+        return
+    fi
+    log_info "MoonBit をインストール中..."
+    curl -fsSL https://cli.moonbitlang.com/install/unix.sh | PATH="$MOON_BIN:$PATH" bash
+    log_success "MoonBit をインストールしました"
+}
+
+# ------------------------------
 # vcpkg (C++ のパッケージマネージャー)
 # ------------------------------
 # ~/.local/share/vcpkg に clone する (VCPKG_ROOT と PATH は .zshenv / .bashrc で設定)
@@ -183,13 +203,14 @@ install_docker() {
 # ------------------------------
 # まとめて実行
 # ------------------------------
-# シェルによらない部分 (mise・共通の設定・Yazi のプラグイン・Rust・vcpkg・win32yank・Docker) をセットアップする
+# シェルによらない部分 (mise・共通の設定・Yazi のプラグイン・Rust・MoonBit・vcpkg・win32yank・Docker) をセットアップする
 setup_ubuntu_tools() {
     install_mise
     link_common_dotfiles
     install_mise_tools
     install_yazi_plugins
     install_rust
+    install_moonbit
     install_vcpkg
     install_win32yank
     if [ "$SKIP_PACKAGES" = false ]; then
