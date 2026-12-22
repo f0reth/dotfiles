@@ -2,7 +2,7 @@
 
 <#
 .SYNOPSIS
-    Windows 開発環境セットアップスクリプト (winget + Scoop + mise + rustup)
+    Windows 開発環境セットアップスクリプト (winget + Scoop + mise + rustup + MoonBit)
 .DESCRIPTION
     1. winget.json のアプリをインストールし、インストール済みのものは最新版にアップグレード
        (Version を指定したものはそのバージョンに固定)
@@ -18,10 +18,11 @@
     5. mise install で言語ランタイムを、ya pkg install で Yazi のプラグインをインストール
     6. MSVC Build Tools (C++ / Rust 用) と、rustup で Rust (stable) と rust-analyzer をインストール
        (C++ の CMake / Ninja / LLVM / vcpkg は 3. の Scoop で入る)
+    7. 公式インストーラーで MoonBit をインストール
 .PARAMETER SkipWinget
     winget でのインストールを省略する (アプリが揃っていて時間を短縮したいとき)
 .NOTES
-    GUIアプリは winget、CLIツールは Scoop、言語ランタイムは mise (Rust のみ rustup) で管理します。
+    GUIアプリは winget、CLIツールは Scoop、言語ランタイムは mise (Rust は rustup、MoonBit は公式インストーラー) で管理します。
     ディレクトリはジャンクションでリンクするため、開発者モードや管理者権限は不要です。
     ただし VS Code の設定ファイルはシンボリックリンクのため、開発者モードを有効にしておく必要があります
     (無効の場合は VS Code のリンクだけ省略します)。
@@ -58,6 +59,8 @@ $ProfileSource = Join-Path $PSScriptRoot 'Microsoft.PowerShell_profile.ps1'
 $ProfileTarget = Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'PowerShell\Microsoft.PowerShell_profile.ps1'
 # rustup のインストール先 (既定の CARGO_HOME)
 $RustupExe = Join-Path $HOME '.cargo\bin\rustup.exe'
+# MoonBit のインストール先 (公式インストーラーの既定。VS Code の拡張機能もここを参照する)
+$MoonExe = Join-Path $HOME '.moon\bin\moon.exe'
 
 function Write-Log {
     param([string]$Message, [string]$Level = 'INFO')
@@ -474,6 +477,35 @@ function Install-Rust {
     }
 }
 
+# MoonBit を公式インストーラーでインストールする
+# - mise では管理しない (mise の moon は MoonBit ではなく別のツール moonrepo)
+# - 公式インストーラーがユーザー環境変数 PATH に ~\.moon\bin を追加する
+# - native ビルドの C コンパイラーには MSVC Build Tools が自動で使われる
+# - インストール後の更新は moon upgrade を実行する
+function Install-MoonBit {
+    if (Test-Path -LiteralPath $MoonExe) {
+        Write-Log 'MoonBit はインストール済みです (更新は moon upgrade)' 'SUCCESS'
+        return
+    }
+    $script = Join-Path ([IO.Path]::GetTempPath()) "moonbit-install-$PID.ps1"
+    Write-Log 'MoonBit をインストールします...'
+    try {
+        Invoke-WebRequest -Uri 'https://cli.moonbitlang.com/install/powershell.ps1' -OutFile $script -UseBasicParsing
+        # 失敗時に Enter の入力待ちにならないよう、-NonInteractive の別プロセスで実行する
+        & (Get-Process -Id $PID).Path -NoProfile -NonInteractive -ExecutionPolicy Bypass -File $script | Out-Host
+        $code = $LASTEXITCODE
+    }
+    finally {
+        Remove-Item -LiteralPath $script -Force -ErrorAction SilentlyContinue
+    }
+    if ($code -ne 0 -or -not (Test-Path -LiteralPath $MoonExe)) {
+        Write-Log "MoonBit のインストールに失敗しました (exit code: $code)" 'WARN'
+        return
+    }
+    Update-SessionPath
+    Write-Log 'MoonBit をインストールしました' 'SUCCESS'
+}
+
 if ($SkipWinget) {
     Write-Log 'winget のインストールを省略します' 'WARN'
 }
@@ -493,5 +525,6 @@ Install-MiseTools
 Install-YaziPlugins
 Install-MsvcBuildTools
 Install-Rust
+Install-MoonBit
 
 Write-Log 'セットアップが完了しました。PowerShell を再起動してください。' 'SUCCESS'

@@ -1,6 +1,6 @@
 # 使い方
 
-GUIアプリは winget、CLIツールは Scoop、言語ランタイム (node / bun / uv) は mise、Rust は rustup、
+GUIアプリは winget、CLIツールは Scoop、言語ランタイム (node / bun / uv) は mise、Rust は rustup、MoonBit は公式インストーラー、
 C / C++ のコンパイラー (MSVC) は `installer.ps1` で管理します。
 
 - winget で入れるアプリ: `winget.json`
@@ -47,6 +47,7 @@ C / C++ のコンパイラー (MSVC) は `installer.ps1` で管理します。
 5. `mise install` と `ya pkg install` (Yazi のプラグイン)
 6. MSVC Build Tools と Rust をインストール (詳しくは下記の「C / C++ について」「Rust について」)
    - `-SkipWinget` を付けても実行します (インストール済みなら何もしません)
+7. MoonBit をインストール (詳しくは下記の「MoonBit について」。インストール済みなら何もしません)
 
 winget のアプリによっては UAC の確認が表示されます。
 
@@ -94,6 +95,23 @@ rustup update
 ```
 
 `~\.cargo\credentials.toml` (crates.io のトークン) は dotfiles に含めないでください。
+
+### MoonBit について
+
+MoonBit は mise ではなく公式インストーラーで `~\.moon` に入れます
+(mise の `moon` は MoonBit ではなく別のツール moonrepo です)。
+
+- `~\.moon\bin` は公式インストーラーがユーザー環境変数 PATH に追加します。
+  環境変数 `MOON_HOME` を設定していると追加されないため、設定しないでください。
+- `--target native` のビルドでは MSVC Build Tools が自動で検出されます (`vsdev` の実行は不要)。
+- VS Code は拡張機能 `moonbit.moonbit-lang` を使います。
+
+```powershell
+# 更新
+moon upgrade
+```
+
+`~\.moon\credentials.json` (mooncakes.io のトークン) は dotfiles に含めないでください。
 
 ### C / C++ について
 
