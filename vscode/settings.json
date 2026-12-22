@@ -74,7 +74,8 @@
   "[go]": {
     "editor.tabSize": 4,
     "editor.insertSpaces": false,
-    "editor.defaultFormatter": "golang.go"
+    "editor.defaultFormatter": "golang.go",
+    "editor.semanticHighlighting.enabled": false
   },
   "gopls": {
     "formatting.gofumpt": true // gofmt より厳しい gofumpt でフォーマット
