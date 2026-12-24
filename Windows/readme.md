@@ -1,6 +1,6 @@
 # 使い方
 
-GUIアプリは winget、CLIツールは Scoop、言語ランタイム (node / bun / uv) は mise、Rust は rustup、MoonBit は公式インストーラー、
+GUIアプリは winget、CLIツールは Scoop、言語ランタイム (node / bun / uv) は mise、Rust は rustup、MoonBit は公式インストーラー、Lean は elan、
 C / C++ のコンパイラー (MSVC) は `installer.ps1` で管理します。
 
 - winget で入れるアプリ: `winget.json`
@@ -48,6 +48,7 @@ C / C++ のコンパイラー (MSVC) は `installer.ps1` で管理します。
 6. MSVC Build Tools と Rust をインストール (詳しくは下記の「C / C++ について」「Rust について」)
    - `-SkipWinget` を付けても実行します (インストール済みなら何もしません)
 7. MoonBit をインストール (詳しくは下記の「MoonBit について」。インストール済みなら何もしません)
+8. elan と Lean をインストール (詳しくは下記の「Lean について」。インストール済みなら何もしません)
 
 winget のアプリによっては UAC の確認が表示されます。
 
@@ -112,6 +113,34 @@ moon upgrade
 ```
 
 `~\.moon\credentials.json` (mooncakes.io のトークン) は dotfiles に含めないでください。
+
+### Lean について
+
+Lean 4 (定理証明支援系) は mise や winget ではなく、公式のバージョン管理ツール elan で `~\.elan` に入れます
+(mise の `lean` と winget の `Lean.Lean` は elan を経由せず、プロジェクトの `lean-toolchain` で切り替わりません)。
+
+- `~\.elan\bin` は elan のインストーラーがユーザー環境変数 PATH に追加します。
+- 既定のツールチェーンは stable です。プロジェクト内では `lean-toolchain` のバージョンが自動で使われます。
+- C コンパイラーは Lean に同梱されているため、`lake build` に MSVC は不要です。
+- 1 バージョンで約 3.6GB 使うため、不要になったものは削除してください。
+- VS Code は拡張機能 `leanprover.lean4` を使います。
+
+```powershell
+# プロジェクトの作成とビルド
+lake new hello
+cd hello
+lake build
+
+# elan 本体の更新 (stable は新しい版が出ると自動で切り替わる)
+elan self update
+
+# インストール済みの Lean の確認と削除
+elan toolchain list
+elan toolchain uninstall leanprover/lean4:v4.37.1
+```
+
+証明に `sorry` が残っていてもエラーにはなりません (警告のみ)。
+`#print axioms 定理名` の結果に `sorryAx` が無いことを確認してください。
 
 ### C / C++ について
 

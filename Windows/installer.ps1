@@ -2,7 +2,7 @@
 
 <#
 .SYNOPSIS
-    Windows 開発環境セットアップスクリプト (winget + Scoop + mise + rustup + MoonBit)
+    Windows 開発環境セットアップスクリプト (winget + Scoop + mise + rustup + MoonBit + Lean)
 .DESCRIPTION
     1. winget.json のアプリをインストールし、インストール済みのものは最新版にアップグレード
        (Version を指定したものはそのバージョンに固定)
@@ -19,10 +19,11 @@
     6. MSVC Build Tools (C++ / Rust 用) と、rustup で Rust (stable) と rust-analyzer をインストール
        (C++ の CMake / Ninja / LLVM / vcpkg は 3. の Scoop で入る)
     7. 公式インストーラーで MoonBit をインストール
+    8. elan で Lean (stable) をインストール
 .PARAMETER SkipWinget
     winget でのインストールを省略する (アプリが揃っていて時間を短縮したいとき)
 .NOTES
-    GUIアプリは winget、CLIツールは Scoop、言語ランタイムは mise (Rust は rustup、MoonBit は公式インストーラー) で管理します。
+    GUIアプリは winget、CLIツールは Scoop、言語ランタイムは mise (Rust は rustup、MoonBit は公式インストーラー、Lean は elan) で管理します。
     ディレクトリはジャンクションでリンクするため、開発者モードや管理者権限は不要です。
     ただし VS Code の設定ファイルはシンボリックリンクのため、開発者モードを有効にしておく必要があります
     (無効の場合は VS Code のリンクだけ省略します)。
@@ -61,6 +62,8 @@ $ProfileTarget = Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'PowerS
 $RustupExe = Join-Path $HOME '.cargo\bin\rustup.exe'
 # MoonBit のインストール先 (公式インストーラーの既定。VS Code の拡張機能もここを参照する)
 $MoonExe = Join-Path $HOME '.moon\bin\moon.exe'
+# elan (Lean のバージョン管理ツール) のインストール先 (既定の ELAN_HOME)
+$ElanBin = Join-Path $HOME '.elan\bin'
 
 function Write-Log {
     param([string]$Message, [string]$Level = 'INFO')
@@ -506,6 +509,48 @@ function Install-MoonBit {
     Write-Log 'MoonBit をインストールしました' 'SUCCESS'
 }
 
+# Lean を elan でインストールする
+# - mise や winget の Lean は elan を経由せず、プロジェクトの lean-toolchain で切り替わらないため使わない
+# - 公式の elan-init.ps1 は失敗しても終了コードが 0 になるため、elan-init.exe を直接実行する
+# - elan-init がユーザー環境変数 PATH に ~\.elan\bin を追加する
+# - C コンパイラーは Lean に同梱されている (MSVC は不要)
+function Install-Lean {
+    $elan = Join-Path $ElanBin 'elan.exe'
+    if (Test-Path -LiteralPath $elan) {
+        Write-Log 'elan はインストール済みです (更新は elan self update)' 'SUCCESS'
+        return
+    }
+    # Windows の ARM 版は無いため、常に x86_64 版を使う
+    $url = 'https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-pc-windows-msvc.zip'
+    $dir = Join-Path ([IO.Path]::GetTempPath()) "elan-init-$PID"
+    Write-Log 'elan と Lean (stable) をインストールします...'
+    try {
+        # Windows PowerShell 5.1 は進捗表示でダウンロードが遅くなるため消す
+        $ProgressPreference = 'SilentlyContinue'
+        New-Item -ItemType Directory -Path $dir -Force | Out-Null
+        $zip = Join-Path $dir 'elan-init.zip'
+        Invoke-WebRequest -Uri $url -OutFile $zip -UseBasicParsing
+        Expand-Archive -LiteralPath $zip -DestinationPath $dir -Force
+        & (Join-Path $dir 'elan-init.exe') -y --default-toolchain leanprover/lean4:stable
+        $code = $LASTEXITCODE
+    }
+    finally {
+        Remove-Item -LiteralPath $dir -Recurse -Force -ErrorAction SilentlyContinue
+    }
+    if ($code -ne 0 -or -not (Test-Path -LiteralPath $elan)) {
+        Write-Log "elan のインストールに失敗しました (exit code: $code)" 'WARN'
+        return
+    }
+    Update-SessionPath
+    # elan-init は Lean 本体を入れないため、一度実行してダウンロードさせる
+    & (Join-Path $ElanBin 'lean.exe') '+leanprover/lean4:stable' --version
+    if ($LASTEXITCODE -ne 0) {
+        Write-Log 'Lean のダウンロードに失敗しました (lean --version で再実行できます)' 'WARN'
+        return
+    }
+    Write-Log 'Lean をインストールしました' 'SUCCESS'
+}
+
 if ($SkipWinget) {
     Write-Log 'winget のインストールを省略します' 'WARN'
 }
@@ -526,5 +571,6 @@ Install-YaziPlugins
 Install-MsvcBuildTools
 Install-Rust
 Install-MoonBit
+Install-Lean
 
 Write-Log 'セットアップが完了しました。PowerShell を再起動してください。' 'SUCCESS'
